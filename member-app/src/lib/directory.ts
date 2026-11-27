@@ -35,6 +35,10 @@ export type DirectoryEntry = {
   company_name: string | null
   /** (0035) Phase 11.3 paid badge. */
   has_paid_badge: boolean
+  /** (0042) Father's name, else mother's, for the "S/O …" line. */
+  gender: string | null
+  parent_name: string | null
+  parent_slot: 'father' | 'mother' | null
   total_count: number
 }
 
@@ -116,6 +120,16 @@ export async function getDirectoryFilterOptions(): Promise<DirectoryFilterOption
     gotras: rows.filter((r) => r.kind === 'gotra').map((r) => r.value),
     occupations: rows.filter((r) => r.kind === 'occupation').map((r) => r.value),
   }
+}
+
+/** "S/O Father Name" (D/O for women); falls back to the mother's name. */
+export function parentLine(entry: {
+  gender: string | null
+  parent_name: string | null
+}): string {
+  if (!entry.parent_name) return ''
+  const prefix = entry.gender === 'Female' ? 'D/O' : 'S/O'
+  return `${prefix} ${entry.parent_name}`
 }
 
 /** One-line work summary for cards/profiles: "Job title · Company" for a

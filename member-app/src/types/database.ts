@@ -1658,6 +1658,10 @@ export type Database = {
           company_name: string | null
           /** (0035) live grant for any service while a paywall is on */
           has_paid_badge: boolean
+          /** (0042) father, else mother, for the S/O line */
+          gender: string | null
+          parent_name: string | null
+          parent_slot: 'father' | 'mother' | null
           total_count: number
         }[]
       }

@@ -11,6 +11,7 @@ import {
   getDirectoryFilterOptions,
   getMyDirectoryOpensLeft,
   listDirectory,
+  parentLine,
   workLine,
   type DirectoryEntry,
   type DirectoryFilterOptions,
@@ -254,6 +255,11 @@ export function Directory() {
                     <span className="font-heading font-medium truncate">{entry.full_name}</span>
                     <PaidBadge show={entry.has_paid_badge} />
                   </span>
+                  {parentLine(entry) && (
+                    <span className="text-sm text-[var(--color-text-muted)] truncate">
+                      {parentLine(entry)}
+                    </span>
+                  )}
                   {metaLine(entry) && (
                     <span className="text-sm text-[var(--color-text-muted)] truncate">
                       {metaLine(entry)}
